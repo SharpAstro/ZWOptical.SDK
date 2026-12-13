@@ -8,7 +8,10 @@
 	<PackageLicenseFile>license.txt</PackageLicenseFile>
 	<GeneratePackageOnBuild>true</GeneratePackageOnBuild>
 	<DebugType>embedded</DebugType>
-	<PackageId>ZWOptical.SDK</PackageId>
+	<!-- The package id carries the org prefix (SharpAstro/.github#20). Up to 6.4 it was
+	     published as ZWOptical.SDK, deprecated on nuget.org in favour of this id; the move is why
+	     7.0 is a major release. The assembly, the csproj and the namespace keep their names. -->
+	<PackageId>SharpAstro.ZWOptical.SDK</PackageId>
 	<PackageReadmeFile>README.md</PackageReadmeFile>
 	<PackageTags>Astronomy,ZWO,ASI</PackageTags>
 	<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
@@ -114,7 +117,7 @@
 	<ProjectReference Include="..\TianWen.DAL\TianWen.DAL.csproj" />
   </ItemGroup>
   <ItemGroup Condition="!Exists('$(MSBuildThisFileDirectory)..\TianWen.DAL\TianWen.DAL.csproj')">
-	<PackageReference Include="TianWen.DAL" Version="4.2.*" />
+	<PackageReference Include="SharpAstro.TianWen.DAL" Version="5.0.*" />
   </ItemGroup>
 
 </Project>
