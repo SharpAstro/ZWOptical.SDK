@@ -1,7 +1,6 @@
-ZWO SDK (ASI, EAF, EFW) for .NET
-=================================
+# SharpAstro.ZWOptical.SDK
 
-This package wraps ZWO's three device SDKs (the ASI camera SDK, the EAF focuser SDK and the EFW
+ZWO cameras, focusers and filter wheels for .NET. This package wraps ZWO's three device SDKs (the ASI camera SDK, the EAF focuser SDK and the EFW
 filter wheel SDK, from https://www.zwoastro.com/software/) and uses NuGet's multi-platform support
 to put the right native library beside any consumer.
 
@@ -14,6 +13,16 @@ Platforms: **win-x64, linux-x64, linux-arm64, linux-arm, osx-x64, osx-arm64.** E
 one name on every platform (`EFWFilter.dll`, `libEFWFilter.so`, `libEFWFilter.dylib`), which ZWO's
 own downloads do not (`EFW_filter.dll` on Windows); `lib/SOURCE.txt` names the downloads the
 package was built from.
+
+```bash
+dotnet add package SharpAstro.ZWOptical.SDK
+```
+
+Up to 6.4 the package was `ZWOptical.SDK`, now deprecated in favour of this id; the assembly and the `ZWOptical.SDK`
+namespace kept their names.
+
+Its device types implement [SharpAstro.TianWen.DAL](https://www.nuget.org/packages/SharpAstro.TianWen.DAL), the
+vendor-neutral contract the other SharpAstro camera wrappers share.
 
 > **6.0 is a breaking release.** `EFW1_7` is now `EFWFilter` and `EAFFocuser1_6` is `EAFFocuser`,
 > with the native libraries renamed to match, and win-x86 and linux-x86 are no longer shipped.
